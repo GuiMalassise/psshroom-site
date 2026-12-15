@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você ganhou um convite | Psshroom</title>
+<meta name="description" content="Toque para baixar o Psshroom, a rede social de quem ama perfume.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/marca/icone.png">
+<link rel="apple-touch-icon" href="/marca/icone-apple.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Psshroom">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Você ganhou um convite | Psshroom">
+<meta property="og:description" content="Toque para baixar o Psshroom, a rede social de quem ama perfume.">
+<meta property="og:image" content="https://psshroom.com.br/marca/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Psshroom. Nem todo mundo vai entrar. Só por convite.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/estilo.css?v=315b0a58">
+</head>
+<body>
+<header class="topo">
+<a class="logo" href="/"><img src="/marca/simbolo.svg" alt="" height="32"><img src="/marca/texto-marrom.svg" alt="Psshroom." height="24"></a>
+<nav aria-label="Principal">
+<a href="/suporte/">Suporte</a>
+<a href="/privacidade/">Privacidade</a>
+<a href="/termos/">Termos</a>
+</nav>
+</header>
+<main>
+<div class="grade">
+<section class="fechamento convite">
+<h1 id="convite-titulo">O Psshroom é só por convite.</h1>
+<p id="convite-texto">Baixe o app e entre com o código de quem convidou você.</p>
+<div id="convite-codigo" hidden>
+<p class="convite-codigo"></p>
+<button class="botao botao-claro" type="button">Copiar código</button>
+<p class="lista-aviso" role="status" aria-live="polite"></p>
+</div>
+<div class="lojas">
+<a class="loja" data-loja="ios" href="https://apps.apple.com/br/app/psshroom/id6846461300" aria-label="Baixe na App Store: Psshroom"><small>Baixe na</small> App Store</a>
+<a class="loja" data-loja="android" href="https://play.google.com/store/apps/details?id=br.com.psshroom.app" aria-label="Disponível no Google Play: Psshroom"><small>Disponível no</small> Google Play</a>
+</div>
+<div id="convite-abrir" hidden>
+<p>Já baixou o app?</p>
+<a class="botao">Abrir com o convite</a>
+</div>
+</section>
+</div>
+<script>
+(() => {
+  // Link único do convite: /convite/#<código>. No celular, a primeira abertura vai direto para a loja do aparelho; quem
+  // volta (ou toca no link de novo) fica nesta página, com o código e o botão que abre o app já com o convite.
+  // O código vem depois do "#", que o navegador não manda para nenhum servidor.
+  // Pontuação colada no fim do link não atrapalha; sem código válido, ninguém é mandado para a loja.
+  const codigo = location.hash.match(/^#([a-z0-9]{6,20})[^a-z0-9]*$/i)?.[1].toLowerCase();
+  const ua = navigator.userAgent;
+  // O iPad se apresenta como Mac, e o tablet Android em "modo computador", como Linux: só a tela de toque diferencia.
+  const toque = navigator.maxTouchPoints > 1;
+  const loja = /android/i.test(ua) || (/Linux/.test(ua) && toque) ? "android"
+    : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && toque) ? "ios" : null;
+  const por = (id) => document.getElementById(id);
+
+  if (codigo) {
+    por("convite-titulo").textContent = "Você ganhou um convite.";
+    por("convite-texto").textContent = "O Psshroom é a rede social de quem ama perfume. Baixe o app e entre com este código:";
+    const caixa = por("convite-codigo");
+    caixa.hidden = false;
+    caixa.querySelector(".convite-codigo").textContent = codigo;
+    caixa.querySelector("button").addEventListener("click", async () => {
+      const aviso = caixa.querySelector(".lista-aviso");
+      try {
+        await navigator.clipboard.writeText(codigo);
+        aviso.textContent = "Código copiado.";
+      } catch {
+        aviso.textContent = "Não deu para copiar. Toque e segure no código.";
+      }
+    });
+  }
+  // Outro convite aberto na mesma aba só troca o "#", sem carregar a página.
+  addEventListener("hashchange", () => location.reload());
+  if (!loja) return; // no computador ficam as duas lojas
+
+  for (const a of document.querySelectorAll(".convite .loja")) a.hidden = a.dataset.loja !== loja;
+  if (!codigo) return;
+  por("convite-abrir").hidden = false;
+  por("convite-abrir").querySelector("a").href = `psshroom://convite/${codigo}`;
+  const chave = `psshroom-convite-${codigo}`;
+  const destino = document.querySelector(`.convite .loja[data-loja="${loja}"]`).href;
+  const irParaLoja = () => {
+    localStorage.setItem(chave, "1");
+    location.assign(destino);
+  };
+  // Depois do "load": antes dele, o navegador troca esta página pela da loja no histórico, e "voltar" não a acha.
+  try {
+    if (!localStorage.getItem(chave)) addEventListener("load", () => setTimeout(irParaLoja, 0));
+  } catch {
+    // Sem memória no navegador, voltar da loja mandaria para a loja de novo: fica na página.
+  }
+})();
+</script>
+
+</main>
+<footer class="rodape">
+<a class="logo" href="/"><img src="/marca/simbolo.svg" alt="" height="32"><img src="/marca/texto-marrom.svg" alt="Psshroom." height="24"></a>
+<p class="rodape-lema">Mais do que perfumes. Pessoas, histórias e conexões.</p>
+<nav aria-label="Rodapé">
+<a href="/suporte/">Suporte</a>
+<a href="/privacidade/">Privacidade</a>
+<a href="/termos/">Termos</a>
+<a href="mailto:contato@psshroom.com.br">contato@psshroom.com.br</a>
+</nav>
+<p class="rodape-legal"><span>Benalis Tecnologia e Soluções Digitais Ltda.</span> <span>CNPJ 32.125.128/0001-78</span></p>
+</footer>
+</body>
+</html>

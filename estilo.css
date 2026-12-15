@@ -218,6 +218,13 @@ a.loja:hover { border-color: var(--off-white); }
 .confirmar h1 { font-size: clamp(34px, 4.7vw, 60px); line-height: 1.04; letter-spacing: -.03em; }
 .confirmar .lista { margin-top: var(--espaco-4); }
 .confirmar > p:last-child .botao { margin-top: var(--espaco-2); }
+/* Link do convite (/convite/) */
+.convite h1 { font-size: clamp(34px, 4.7vw, 60px); line-height: 1.04; letter-spacing: -.03em; }
+.convite .loja[hidden] { display: none; }
+.convite button { border: 0; font: 600 15px/22px var(--font-texto); cursor: pointer; }
+.convite .convite-codigo { margin-bottom: var(--espaco-2); font: 800 32px/40px var(--font-titulo); letter-spacing: .04em; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.convite .lista-aviso:empty { display: block; margin: 0; }
+#convite-abrir .botao { margin-top: var(--espaco-2); }
 .botao-claro { background: var(--fundo-cartao); color: var(--texto); box-shadow: var(--sombra-suave); }
 .lista-dica { margin: 0; font-size: 14px; line-height: 20px; }
 .lista input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
